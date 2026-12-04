@@ -1,0 +1,46 @@
+/**:
+  ros__parameters:
+    # global params
+    wheel_base: 2.7                           # distance between front and rear axle                            mpc, motion_planner, maybe v2x_interface?
+    distRearaxleFrontbumper_m: 3.57           # distance between rear axle and front bumper             		motion_planner, v2x_interface
+    distRearaxleBackbumper_m: 0.785           # distance between rear axle and back bumper              		motion_planner, maybe v2x_interface?
+    steering_angle_factor: 15.6               # difference between steering wheel and wheel angle       		mpc, ftc
+    time_headway_s: 2.0                       # desired safety gap in seconds to car in front					motion_planner, v2x_interface
+
+    # motion_planner specific
+    debug_mode: false                         # todo does that even do anything?
+    timer_s: 0.2
+
+    #corners and braking
+    friction_coefficient: 1.0                 # 1.4 gemütlich - höher ist schneller
+    laneEndOffset_s: 1.0                      # 1.0 was tested at griesheim with the real car and was working well
+    comfortable_deaccel_m_ss: 1.4             # speed used to brake for corners and lane end, default is 1.0
+
+    #lanechange
+    lanechangeRotationForce: 1.5
+    headwaySpeedDiff_p: 0.1                   # changes the weight of the travel distance from car behind us when it is faster. default is 0.5
+
+    #overtake and right law rule
+    overtakeThreshold_percent: 0.0000000001   #0.05
+    overtakeEnabled: false                    # auto overtake und rechtsfahrgebot an oder aus
+
+    #mcm stuff
+    # new motion_planner has new names, once new motion_planner is merged into Testtag branch, remove the params starting with brake
+    mcmThresholdPlanned_m_ss: -2.2          # wenn stärker, wird ignoriert (oder lanechange)
+    mcmThresholdDesired_m_ss: 1.0           # wenn stärker, wird auf Theshold begrenzt
+    mcm_lanechange: false                   # wenn wir planned sind und wir mehr als brakeThreshold bremsen würden, lane change machen
+    mcm_objects_only: false                 # MCM objecte überschreiben radarobjecte
+
+    #acc
+    velocity_method: 0                      # 0 is current acc, don't change other acc don't work
+    offsetMinSafetyAcc_m: 3.0               # minimal distance acc will stay away from objects at all times e.g. when standing still (object position is middle of the object but radar measures length bad)
+    acceleration_m_ss: 1.75                 # maximum acc acceleration allowed
+    strongest_deaccel_m_ss: 10.5            # default = 10.5, must be positive (deceleration is always positive for vehicle_control_long)
+    completeStopThreshold_m_s: 1.0          # once a speed lower or equals the threshold is reached, the car should come to a complete stop.
+    smoothStopStart: true                   # when not in "emergency" e.g. braking with noon comfortable values, automatically deactivates
+    readTime_s: 0.6                         # seconds into the future we want to read the speed from mpacc considering current speed (speed_m/s * readTime_s => distance_m)
+    collectSpeedData: false                 # writes data that is sent to vehicleControl to file
+
+    # steering decider
+    steeringSwitch_m_s: 8.5               # speed in m/s after which ftc takes over. below speed = mpc
+    radarOnSFoff: false                   # true => radar objects, false = sensorfusion objects
